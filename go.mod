@@ -1,6 +1,6 @@
 module github.com/strayer/glasfaser-modem-2-exporter
 
-go 1.27.4
+go 1.27.5
 
 require github.com/prometheus/client_golang v1.25.0
 
