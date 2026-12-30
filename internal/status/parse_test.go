@@ -108,3 +108,24 @@ func TestParse_InvalidJSON(t *testing.T) {
 		t.Fatalf("expected error for invalid JSON")
 	}
 }
+
+func TestParse_RejectsEmptyAndTrailingData(t *testing.T) {
+	tests := []struct {
+		name  string
+		input string
+	}{
+		{"null document", `null`},
+		{"empty array", `[]`},
+		{"only entries without varid", `[{"vartype":"value","varid":"","varvalue":"1"}]`},
+		{"trailing garbage", `[{"vartype":"value","varid":"rxpower","varvalue":"-10.0"}] garbage`},
+		{"second document", `[{"vartype":"value","varid":"rxpower","varvalue":"-10.0"}] []`},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got, err := Parse(strings.NewReader(tt.input)); err == nil {
+				t.Fatalf("Parse(%s) = %v, want error", tt.input, got)
+			}
+		})
+	}
+}
